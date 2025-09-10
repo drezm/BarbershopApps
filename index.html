@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Барбершоп - Онлайн запись</title>
+    <link rel="stylesheet" href="frontend/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-cut"></i> Барбершоп "Стиль"</h1>
+                <p>Профессиональные услуги для мужчин</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="booking">Запись</button>
+                <button class="nav-btn" data-section="services">Услуги</button>
+                <button class="nav-btn" data-section="masters">Мастера</button>
+                <button class="nav-btn" data-section="admin">Админ</button>
+            </nav>
+        </header>
+
+        <!-- Секция записи -->
+        <section id="booking" class="section active">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-plus"></i> Онлайн запись</h2>
+                <p>Выберите услугу, мастера и удобное время</p>
+            </div>
+
+            <div class="booking-form-container">
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Ваше имя и фамилия *</label>
+                            <input type="text" id="clientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone">Телефон *</label>
+                            <input type="tel" id="clientPhone" placeholder="+7 (999) 123-45-67" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientEmail">Email</label>
+                            <input type="email" id="clientEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceSelect">Услуга *</label>
+                            <select id="serviceSelect" required>
+                                <option value="">Выберите услугу</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="masterSelect">Мастер *</label>
+                            <select id="masterSelect" required>
+                                <option value="">Выберите мастера</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDate">Дата *</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Доступное время</label>
+                        <div id="timeSlots" class="time-slots">
+                            <p class="no-slots">Выберите услугу, мастера и дату для отображения доступного времени</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingNotes">Дополнительные пожелания</label>
+                        <textarea id="bookingNotes" rows="3" placeholder="Укажите ваши пожелания или особые требования"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Записаться
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Секция услуг -->
+        <section id="services" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-scissors"></i> Наши услуги</h2>
+                <p>Широкий спектр профессиональных услуг</p>
+            </div>
+
+            <div id="servicesList" class="services-grid">
+                <div class="loading">Загружаем услуги...</div>
+            </div>
+        </section>
+
+        <!-- Секция мастеров -->
+        <section id="masters" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Наши мастера</h2>
+                <p>Опытные профессионалы своего дела</p>
+            </div>
+
+            <div id="mastersList" class="masters-grid">
+                <div class="loading">Загружаем информацию о мастерах...</div>
+            </div>
+        </section>
+
+        <!-- Админ панель -->
+        <section id="admin" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-cog"></i> Администрирование</h2>
+                <p>Управление записями и данными</p>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" data-tab="bookings">Записи</button>
+                <button class="admin-tab-btn" data-tab="clients">Клиенты</button>
+            </div>
+
+            <div class="admin-content">
+                <div id="admin-bookings" class="admin-tab active">
+                    <div class="admin-controls">
+                        <select id="statusFilter">
+                            <option value="">Все записи</option>
+                            <option value="confirmed">Подтвержденные</option>
+                            <option value="completed">Завершенные</option>
+                            <option value="cancelled">Отмененные</option>
+                        </select>
+                        <input type="date" id="dateFilter" placeholder="Фильтр по дате">
+                    </div>
+                    <div id="bookingsList" class="bookings-list">
+                        <div class="loading">Загружаем записи...</div>
+                    </div>
+                </div>
+
+                <div id="admin-clients" class="admin-tab">
+                    <div class="admin-controls">
+                        <input type="text" id="clientSearch" placeholder="Поиск клиентов...">
+                    </div>
+                    <div id="clientsList" class="clients-list">
+                        <div class="loading">Загружаем клиентов...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications"></div>
+
+    <!-- Скрипты -->
+    <script src="frontend/js/app.js"></script>
+    <script src="frontend/js/booking.js"></script>
+    <script src="frontend/js/admin.js"></script>
+</body>
+</html>
